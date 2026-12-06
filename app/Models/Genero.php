@@ -22,7 +22,7 @@ class Genero extends Model
     /**
      * A tabela não possui created_at e updated_at.
      */
-    public $timestamps = false;
+    public $timestamps = true;
 
     /**
      * Colunas que podem ser preenchidas em massa.
