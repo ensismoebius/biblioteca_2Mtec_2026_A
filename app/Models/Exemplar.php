@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 /**
  * Representa um exemplar físico de um livro cadastrado na biblioteca.
  *
@@ -61,16 +62,16 @@ class Exemplar extends Model
     }
 
     /**
-    * Filtra apenas os exemplares disponíveis para empréstimo.
-    */
+     * Filtra apenas os exemplares disponíveis para empréstimo.
+     */
     public function scopeDisponiveis(Builder $query)
     {
         return $query->where('EXMDISPONIVEL', true);
     }
 
     /**
- * Filtra apenas os exemplares que estão emprestados.
- */
+     * Filtra apenas os exemplares que estão emprestados.
+     */
     public function scopeEmprestados(Builder $query)
     {
         return $query->where('EXMDISPONIVEL', false);
