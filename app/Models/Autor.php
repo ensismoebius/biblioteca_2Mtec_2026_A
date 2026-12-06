@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 class Autor extends Model
 {
     use HasFactory;
+
     /**
      * Nome da tabela no banco.
      */

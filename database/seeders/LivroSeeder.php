@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\Livro;
 use App\Models\Autor;
 use App\Models\Genero;
+use App\Models\Livro;
 use Illuminate\Database\Seeder;
 
 class LivroSeeder extends Seeder

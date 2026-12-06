@@ -1,6 +1,5 @@
 <?php
 
-
 namespace Database\Factories;
 
 use App\Models\Livro;
@@ -16,14 +15,14 @@ class LivroFactory extends Factory
     public function definition(): array
     {
         return [
-            'LVRTITULO' => 'O ' . fake()->randomElement([
+            'LVRTITULO' => 'O '.fake()->randomElement([
                 'Mistério',
                 'Segredo',
                 'Destino',
                 'Enigma',
                 'Caminho',
                 'Último',
-            ]) . ' ' . fake()->randomElement([
+            ]).' '.fake()->randomElement([
                 'da Floresta',
                 'do Amanhã',
                 'das Estrelas',
@@ -44,7 +43,7 @@ class LivroFactory extends Factory
                 'Em meio a desafios, uma família precisa encontrar forças para recomeçar.',
                 'Uma história sobre amizade, coragem e descobertas surpreendentes.',
                 'Um acontecimento misterioso transforma a rotina de uma pequena cidade.',
-]),
+            ]),
             'LVRFAIXAETARIA' => fake()->randomElement([0, 6, 10, 12, 14, 16, 18]),
         ];
     }
