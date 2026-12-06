@@ -2,34 +2,37 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Exemplar extends Model
 {
-    protected $table = "EXEMPLARES";
+    protected $table = 'EXEMPLARES';
 
-    protected $primaryKey = "EXMCODIGO";
+    protected $primaryKey = 'EXMCODIGO';
 
     public $timestamps = false;
 
-    protected $fillable = [ 'EXMLIVRO','EXMDTAQUISICAO','EXMDISPONIVEL'];
+    protected $fillable = ['EXMLIVRO', 'EXMDTAQUISICAO', 'EXMDISPONIVEL'];
 
-        protected $casts = [
+    protected $casts = [
         'EXMDISPONIVEL' => 'boolean',
-        'EXMDTAQUISICAO' => 'date'
+        'EXMDTAQUISICAO' => 'date',
     ];
 
-    public function livro(): BelongsTo {
-        return $this -> belongsTo(Livro::class, "EXMLIVRO", "LVRCODIGO");
+    public function livro(): BelongsTo
+    {
+        return $this->belongsTo(Livro::class, 'EXMLIVRO', 'LVRCODIGO');
     }
 
-
-    public function scopeDisponiveis(Builder $query) {
+    public function scopeDisponiveis(Builder $query)
+    {
         return $query->where('EXMDISPONIVEL', true);
     }
-    public function scopeEmprestados(Builder $query) {
+
+    public function scopeEmprestados(Builder $query)
+    {
         return $query->where('EXMDISPONIVEL', false);
     }
 }
