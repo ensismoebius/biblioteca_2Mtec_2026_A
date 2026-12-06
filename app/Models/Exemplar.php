@@ -26,11 +26,17 @@ class Exemplar extends Model
         return $this->belongsTo(Livro::class, 'EXMLIVRO', 'LVRCODIGO');
     }
 
+    /**
+    * Filtra apenas os exemplares disponíveis para empréstimo.
+    */
     public function scopeDisponiveis(Builder $query)
     {
         return $query->where('EXMDISPONIVEL', true);
     }
 
+    /**
+    * Filtra apenas os exemplares que estão emprestados.
+    */
     public function scopeEmprestados(Builder $query)
     {
         return $query->where('EXMDISPONIVEL', false);
