@@ -12,6 +12,9 @@ class LivroFactory extends Factory
 {
     protected $model = Livro::class;
 
+    /**
+     * Define os dados fictícios utilizados na criação de livros.
+     */
     public function definition(): array
     {
         return [

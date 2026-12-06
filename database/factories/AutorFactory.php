@@ -12,6 +12,9 @@ class AutorFactory extends Factory
 {
     protected $model = Autor::class;
 
+    /**
+     * Define os dados fictícios utilizados na criação de autores.
+     */
     public function definition(): array
     {
         $primeiroNome = fake()->firstName();

@@ -7,8 +7,14 @@ use App\Models\Genero;
 use App\Models\Livro;
 use Illuminate\Database\Seeder;
 
+/**
+ * Cria livros e seus relacionamentos com autores e gêneros.
+ */
 class LivroSeeder extends Seeder
 {
+    /**
+     * Cadastra 100 livros e define seus autores e gêneros principais.
+     */
     public function run(): void
     {
         // Cria 100 livros usando os dados da LivroFactory

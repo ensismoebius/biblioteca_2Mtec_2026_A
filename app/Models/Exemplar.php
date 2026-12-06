@@ -5,6 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * Representa um exemplar físico de um livro no acervo.
+ */
 class Exemplar extends Model
 {
     protected $table = 'EXEMPLARES';
@@ -19,6 +22,9 @@ class Exemplar extends Model
         'EXMDISPONIVEL',
     ];
 
+    /**
+     * Retorna o livro ao qual este exemplar pertence.
+     */
     public function livro(): BelongsTo
     {
         return $this->belongsTo(
