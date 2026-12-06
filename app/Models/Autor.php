@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -9,6 +10,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Autor extends Model
 {
+    use HasFactory;
+
     /**
      * Nome da tabela no banco.
      */
@@ -22,7 +25,7 @@ class Autor extends Model
     /**
      * A tabela não possui created_at e updated_at.
      */
-    public $timestamps = false;
+    public $timestamps = true;
 
     /**
      * Colunas que podem ser preenchidas em massa.
