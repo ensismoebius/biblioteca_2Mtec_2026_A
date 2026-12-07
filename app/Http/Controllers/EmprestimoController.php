@@ -10,15 +10,6 @@ class EmprestimoController extends Controller
      * controller para empréstimos
       */
 
-   public function listar()
-   {
-        $emprestimos = Emprestimo::whereNull('EMPDTDEVOL')
-        ->orderBy('EMPCODIGO', 'desc')
-        ->get();
-
-        return view('emprestimos.listar', compact('emprestimos'));  
-   }
-
     public function renovar($id)
     {
         $emprestimo = Emprestimo::findOrFail($id);

@@ -13,7 +13,6 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/emprestimos', [EmprestimoController::class, 'listar'])->name('emprestimos.listar');
     Route::post('/emprestimos/{id}/renovar', [EmprestimoController::class, 'renovar'])->name('emprestimos.renovar');
 });
 
