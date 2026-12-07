@@ -4,17 +4,19 @@ namespace App\Http\Controllers;
 
 use App\Models\Emprestimo;
 
+/**
+ * controlador para os empréstimos
+ */
 class EmprestimoController extends Controller
 {
     /**
-     * controller para empréstimos
-      */
-
+     * renovar um empréstimo se ele estiver em dia
+     */
     public function renovar($id)
     {
         $emprestimo = Emprestimo::findOrFail($id);
 
-        if(! $emprestimo->podeRenovar()) {
+        if (! $emprestimo->podeRenovar()) {
             return back()->with('erro', 'o empréstimo não pode ser renovado');
         }
 
@@ -25,5 +27,5 @@ class EmprestimoController extends Controller
 
         return back()->with('sucesso', 'o empréstimo renovado com sucesso!');
 
-     }
+    }
 }

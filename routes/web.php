@@ -1,8 +1,8 @@
 <?php
 
+use App\Http\Controllers\EmprestimoController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\EmprestimoController;
 
 Route::get('/', function () {
     return view('welcome');
